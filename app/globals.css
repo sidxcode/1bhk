@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-serif: "Source Serif 4 Variable", serif;
+  --color-placeholder: #e3e3e3;
+}
+@layer base {
+  body { font: 500 14px/18px var(--font-sans); }
+  a:hover { opacity: .65; }
+}
+@utility label-text {
+  @apply uppercase tracking-[0.11em];
+}
+@utility prose-text {
+  @apply font-serif text-[18px] leading-[25px] tracking-[-0.016em] font-normal;
+}
+
+@media (min-width: 48rem) {
+  main:has([data-work]) {
+    margin-bottom: -40px;
+  }
+}
+
+/* Advance by one of four identical groups so the loop has no visible seam. */
+@keyframes scroll-work {
+  to { transform: translateX(-25%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-ticker {
+    animation: scroll-work 48s linear infinite;
+  }
+
+  a:is(:hover, :focus-visible, :active) .work-ticker {
+    animation-play-state: paused;
+  }
+}
