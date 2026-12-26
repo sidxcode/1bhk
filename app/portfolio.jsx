@@ -6,23 +6,62 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Ellipsis, X } from "lucide-react";
 import portrait from "./portrait.jpeg";
+import sonyVaio from "./about/sony-vaio.webp";
 import Gallery from "./work/gallery";
 import "./portfolio.css";
 
 const email = "siddharth002b@gmail.com";
 const mail = "mailto:" + email;
 
+function LaptopPreview() {
+  const [hovered, setHovered] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const open = hovered || pinned;
+
+  return (
+    <span
+      className="laptop-preview"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setHovered(true);
+      }}
+      onPointerLeave={() => setHovered(false)}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setPinned(!pinned)}
+        onBlur={() => setPinned(false)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && open) {
+            event.stopPropagation();
+            setHovered(false);
+            setPinned(false);
+          }
+        }}
+      >
+        sony vaio
+      </button>
+      {open && (
+        <span className="laptop-photo">
+          <Image src={sonyVaio} alt="Sony Vaio laptop with a blue display" sizes="84px" />
+        </span>
+      )}
+    </span>
+  );
+}
+
 function Biography() {
   return (
     <article className="panel story" aria-label="About me" tabIndex={0}>
       <h2>Who?</h2>
-      <p>I was born in Pune, Maharashtra, and I’ve moved every few years since then. I’ve lived in Maharashtra, Punjab, Delhi, Jharkhand, Telangana, Assam, Bhubaneswar and Karnataka. All that moving around left me with a weird mix of cultures and dialects.</p>
+      <p>I was born in Pune, Maharashtra, and I’ve moved every few years since then. I’ve lived in Maharashtra, Punjab, Delhi, Jharkhand, Telangana, Assam, Bhubaneswar and Karnataka. and all that moving has made me a weird combination of cultures and dialects.</p>
       <h2>Why?</h2>
-      <p>I’ve always loved puzzles and computers. When I was in my early teens, my parents gave me a new puzzle for each birthday. At 14, I got my first laptop from my dad. I haven’t stopped playing with computers since. One night, after watching <em>The Social Network</em>, I stayed up until morning learning how to make websites. I went on to pursue a B.Tech in Information Technology (2021–2025).</p>
-      <p>There’s another side to this story.</p>
-      <p>My dad taught me how to use both a computer and a paintbrush. I could never paint as well as I wanted to, but I spent much of my life learning to sketch and taking in as much art as I could. I wish I still made as much time for sketching as I used to. Those years with a sketchbook are part of what brought me here.</p>
-      <p>In my second year of college, I discovered web and product design. By my third year, I was freelancing and interning as a UX designer. Before I graduated, I decided to pursue product design full time. I still write code, and with AI in the picture, the line between design and engineering keeps getting blurrier.</p>
-      <p>On weekends, I build small apps and tools for myself.</p>
+      <p>I have always been intrigued with puzzles and computers. In my early teenage years my parents would get me a new puzzle every year on my birthday. Although at age 15, they got me my first laptop (<LaptopPreview />) and i have not stopped playing with computers ever since. One night after watching <em>the social network</em> , I stayed up the whole night learning how to make websites and eventually, I ended up pursuing a B.Tech in IT (2021-2025).</p>
+      <p>But there is another side to this story.</p>
+      <p>Along with teaching me how to use a computer, my dad also taught me how to use a paintbrush. Although i could never paint as well as i wanted to, I did spend a majority of my life learning how to sketch and consuming as much art as i could. Sadly i don’t do that as much now, but this was also part of the foundation that led me here.</p>
+      <p>In my second year of college, I found out about web &amp; product design. By my third year, I had started freelancing and interning as a UX designer. Before the end of my final year, I decided to switch to becoming a full-time product designer.</p>
+      <p>I still code from time to time, and with AI in the picture, the line between designers and engineers keeps getting smaller.</p>
+      <p>I still code from time to time, and with AI in the picture, i spend my weekends developing small apps and tools for myself.</p>
     </article>
   );
 }
