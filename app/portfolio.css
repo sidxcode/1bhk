@@ -1,0 +1,218 @@
+.portfolio {
+  --card-width: min(269px, 94vw);
+  min-height: 100svh;
+  color: var(--ink);
+  background: var(--canvas);
+  font: 400 .75rem/1.4 "DM Mono", monospace;
+  letter-spacing: -.04em;
+  display: grid;
+  place-items: center;
+  padding: 20px 0;
+  --bottom: 20px;
+}
+.portfolio :is(button, a) {
+  border-radius: 4px;
+  transition: transform 140ms ease-out, background-color 140ms ease-out;
+}
+.portfolio :is(button:enabled, a) { cursor: pointer }
+.portfolio :is(button:enabled, a):not(.track button):active { transform: scale(.97) }
+.portfolio :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px }
+.portfolio button:disabled { cursor: default }
+.portfolio button:disabled, .shortcuts div:has(> button:disabled) kbd { opacity: .5 }
+.portfolio :where(button, a.action, nav a, .chips a, kbd) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.portfolio .stage, .profile, .chips, .separator, .gallery, .shortcuts div, .arrows {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.portfolio .mobile { display: none }
+.profile, .identity { gap: 4px }
+.identity { display: flex; flex-direction: column-reverse; width: var(--card-width) }
+.portrait { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 5px }
+.panel { background: var(--surface); border-radius: 6px; padding: 12px }
+.notice { width: var(--card-width); display: grid; place-items: center; text-align: center }
+.panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.panel h1, .panel header span { font-weight: 500 }
+.panel h2 { color: var(--muted); margin-bottom: 3px }
+.panel :is(p + p, * + h2) { margin-top: 11px }
+.panel a:not(.action) {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+.details, .notice { min-height: 351px }
+.details { display: flex; flex-direction: column; justify-content: space-between; gap: 18px }
+.social { display: grid; justify-items: start; gap: 4px }
+.portfolio .action, .dock > a, .dock button[aria-expanded=true], .chips .separator a {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.portfolio .action { min-height: 34px; width: 100% }
+.portfolio .close, .portfolio .resume, .shortcuts div:nth-child(4) kbd {
+  background: var(--secondary);
+  color: var(--canvas);
+}
+.portfolio .close { width: 16px; height: 16px; border-radius: 2px; position: relative }
+.close::after { content: ""; position: absolute; inset: -10px }
+.expanded header .close { display: none }
+.story { width: 441px; height: min(624px, 100svh - 40px); overflow: auto; padding-right: 32px; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; text-wrap: pretty }
+.story p + p { margin-top: 16px }
+.chips > :is(a,button), .dock > button, .choices > * { background: var(--menu) }
+.chips > :is(a,button), .chips .separator a, .resume, .shortcuts :is(a,button,kbd,span) {
+  padding: 0 8px;
+  height: 24px;
+}
+.chips > :is(a,button:enabled) { padding-inline: 12px }
+.separator { gap: 4px }
+.separator::before { content: ""; width: 1px; height: 10px; background: var(--line) }
+.shortcuts, .resume { position: fixed; bottom: var(--bottom) }
+.shortcuts { left: 40px; display: grid }
+.shortcuts div + div { margin-top: 2px }
+.shortcuts .arrows { margin-top: 24px }
+.resume { right: 40px }
+.shortcuts div { gap: 1px; position: relative }
+.shortcuts kbd, .arrows :is(a,button) {
+  background: var(--menu);
+  color: var(--menu-muted);
+  font: inherit;
+  width: 24px;
+  border-radius: 4px;
+  padding: 0;
+}
+.shortcuts div:has(> [aria-current="page"]) kbd, .choices > [aria-current="page"] { background: var(--active); color: var(--ink) }
+.shortcuts div:not(.arrows) :is(a,button)::before { content: ""; position: absolute; inset: 0 }
+.shortcuts div:not(.arrows) :is(a,button), .shortcuts .arrows span { background: transparent }
+.arrows svg { width: 10px; height: 10px; stroke-width: 3 }
+.portfolio.work { padding: 0 }
+.portfolio .stage, .chips, .gallery { column-gap: 4px }
+.gallery .details { width: var(--card-width) }
+.gallery .services { display: flex; flex-wrap: wrap; column-gap: 12px }
+.gallery header { min-height: 34px }
+.gallery header h1 { max-width: 190px }
+.gallery header span { font-variant-numeric: tabular-nums }
+.track {
+  --width: min(600px, 100vw - 710px);
+  --height: min(66svh, var(--width) * 2 / 3);
+  --gap: 4px;
+  width: var(--width);
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  gap: var(--gap);
+  padding-block: calc((100svh - var(--height)) / 2);
+  scrollbar-width: none;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+}
+.track .slide {
+  flex: none;
+  width: 100%;
+  height: var(--height);
+  scroll-snap-align: center;
+}
+.track button {
+  background: var(--media);
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .shortcuts div:not(.arrows) :is(a, button:enabled):hover { color: black }
+  .shortcuts div:has(> :where(a, button:enabled):hover:where(:not([aria-current]))) kbd {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  .shortcuts div:nth-child(4):hover kbd { background: var(--ink); color: var(--canvas) }
+  .portfolio :is(.action, .close, .separator a, .dock > a):is(:enabled,a):hover { background: var(--secondary) }
+  .portfolio :is(.chips > a, .chips > button:enabled, .arrows a, .arrows button:enabled, .choices a:not([aria-current]), .choices button:enabled:not([aria-current]), .dock button[aria-expanded=false]):hover { background: var(--hover) }
+  .panel a:not(.action):hover { text-decoration-color: currentColor }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shortcuts kbd { transition: background-color 140ms ease-out, color 140ms ease-out }
+  .shortcuts :is(a, button) { transition: transform 140ms ease-out, color 140ms ease-out, background-color 140ms ease-out }
+  .choices, .story, .portrait { animation: reveal 180ms ease-out }
+  .track, .portfolio.work { scroll-behavior: smooth }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(5px) scale(.985) }
+}
+@media (min-width: 1031px) and (min-height: 521px) and (max-height: 663px) {
+  .reading .portrait { height: calc(100svh - 395px) }
+}
+@media (width > 1030px) and (height > 520px) {
+  .portfolio.work {
+    height: 100svh;
+    overflow: auto;
+    scrollbar-width: none;
+    scroll-snap-type: y mandatory;
+    overscroll-behavior-y: contain;
+    align-items: start;
+  }
+  .work .stage, .gallery { align-items: start }
+  .work .chips, .gallery .details {
+    position: sticky;
+    top: 50svh;
+    translate: 0 -50%;
+  }
+  .track { height: auto; overflow: visible }
+}
+@media (max-width: 1030px), (max-height: 520px) {
+  .portfolio .desktop { display: none }
+  .portfolio .mobile, .expanded header .close { display: flex }
+  .portfolio { padding: 82px 0 }
+  .profile, .identity, .gallery { flex-direction: column }
+  .profile::after, .gallery .details::after {
+    content: "";
+    width: 10px;
+    height: 1px;
+    background: var(--muted);
+  }
+  .portfolio.reading { padding: min(15svh,120px) 0 120px }
+  .story { width: var(--card-width); height: auto; padding: 12px }
+  .dock {
+    position: fixed;
+    bottom: max(24px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 2px;
+    background: var(--canvas);
+    border-radius: 5px;
+    padding: 2px;
+    margin-bottom: -2px;
+  }
+  .dock > button, .gallery .arrows button { width: 38px; height: 34px }
+  .dock > a { width: 92px }
+  .choices {
+    position: absolute;
+    width: 100%;
+    bottom: 100%;
+    left: 0;
+    display: grid;
+    gap: 2px;
+    background: var(--canvas);
+    transform-origin: bottom left;
+  }
+  .choices > * { height: 36px }
+  .portfolio.work { padding: clamp(32px, 100svh - 722px, 96px) 0 96px }
+  .gallery { gap: 2px; --tile: var(--card-width) }
+  .track {
+    --gap: 2px;
+    flex-direction: row;
+    width: 100vw;
+    height: auto;
+    padding: 0 calc((100vw - var(--tile)) / 2);
+    scroll-snap-type: x mandatory;
+  }
+  .track .slide { width: var(--tile); height: auto; aspect-ratio: 267/228 }
+  .gallery .details { position: relative }
+  .gallery .details::after { position: absolute; top: calc(100% + 4px); align-self: center }
+  .gallery .arrows { margin-top: 7px; gap: 4px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio :is(button, a) { transition: none }
+}

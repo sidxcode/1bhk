@@ -1,38 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "IBM Plex Sans", sans-serif;
-  --font-serif: "Source Serif 4 Variable", serif;
-  --color-placeholder: #e3e3e3;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
 }
+
 @layer base {
-  body { font: 500 14px/18px var(--font-sans); }
-  a:hover { opacity: .65; }
-}
-@utility label-text {
-  @apply uppercase tracking-[0.11em];
-}
-@utility prose-text {
-  @apply font-serif text-[18px] leading-[25px] tracking-[-0.016em] font-normal;
-}
+  html {
+    background: #fdfdfd;
+    color: #171717;
+  }
 
-@media (min-width: 48rem) {
-  main:has([data-work]) {
-    margin-bottom: -40px;
+  html:has([data-home-page]) {
+    background: #1a1a1a;
+  }
+
+  body {
+    font: 400 16px/1.45 var(--font-sans);
+  }
+
+  a:focus-visible {
+    outline: 2px solid #2240d6;
+    outline-offset: 3px;
   }
 }
 
-/* Advance by one of four identical groups so the loop has no visible seam. */
-@keyframes scroll-work {
-  to { transform: translateX(-25%); }
+:root {
+  --canvas: #fff;
+  --surface: #f5f5f5;
+  --menu: #ebebeb;
+  --hover: #e0e0e0;
+  --active: #d9d9d9;
+  --menu-muted: #666;
+  --line: #d7d7d7;
+  --muted: #707070;
+  --secondary: #4a4a4a;
+  --ink: #292929;
+  --media: #000;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .work-ticker {
-    animation: scroll-work 48s linear infinite;
-  }
-
-  a:is(:hover, :focus-visible, :active) .work-ticker {
-    animation-play-state: paused;
-  }
+html:has(.portfolio) {
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
 }
