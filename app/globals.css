@@ -6,8 +6,8 @@
 
 @layer base {
   html {
-    background: #fdfdfd;
-    color: #171717;
+    background: var(--menu-accent);
+    color: var(--on-solid);
   }
 
   html:has([data-home-page]) {
@@ -18,27 +18,42 @@
     font: 400 16px/1.45 var(--font-sans);
   }
 
-  a:focus-visible {
-    outline: 2px solid #2240d6;
-    outline-offset: 3px;
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--canvas);
   }
 }
 
 :root {
-  --canvas: #fff;
+  --canvas: #f6f4e8;
+  --on-solid: #f6f4e8;
+  --paper: #fff;
+  --focus: #231f1b;
+  --disabled-bg: #dfdad0;
+  --disabled-text: #5f574e;
+  --menu-accent: #c4441b;
+  --menu-accent-hover: #ae3814;
+  --menu-accent-pressed: #481607;
+  --menu-accent-selected-hover: #391005;
+  --menu-contact: #231f1b;
+  --menu-contact-hover: #39312a;
+  --menu-contact-pressed: #120f0d;
   --surface: #f5f5f5;
   --menu: #ebebeb;
   --hover: #e0e0e0;
   --active: #d9d9d9;
+  --neutral-pressed: #cbc6bc;
   --menu-muted: #666;
   --line: #d7d7d7;
   --muted: #707070;
   --secondary: #4a4a4a;
   --ink: #292929;
   --media: #000;
+  --media-hover: #302922;
+  --media-pressed: #493a2e;
 }
 
 html:has(.portfolio) {
-  background: var(--canvas);
   -webkit-font-smoothing: antialiased;
 }

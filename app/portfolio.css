@@ -1,8 +1,8 @@
 .portfolio {
   --card-width: min(269px, 94vw);
   min-height: 100svh;
-  color: var(--ink);
-  background: var(--canvas);
+  color: var(--on-solid);
+  background: var(--menu-accent);
   font: 400 .75rem/1.4 "DM Mono", monospace;
   letter-spacing: -.04em;
   display: grid;
@@ -12,13 +12,10 @@
 }
 .portfolio :is(button, a) {
   border-radius: 4px;
-  transition: transform 140ms ease-out, background-color 140ms ease-out;
+  transition: background-color 140ms ease-out, color 140ms ease-out;
 }
 .portfolio :is(button:enabled, a) { cursor: pointer }
-.portfolio :is(button:enabled, a):not(.track button):active { transform: scale(.97) }
-.portfolio :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px }
 .portfolio button:disabled { cursor: default }
-.portfolio button:disabled, .shortcuts div:has(> button:disabled) kbd { opacity: .5 }
 .portfolio :where(button, a.action, nav a, .chips a, kbd) {
   display: flex;
   align-items: center;
@@ -33,7 +30,8 @@
 .profile, .identity { gap: 4px }
 .identity { display: flex; flex-direction: column-reverse; width: var(--card-width) }
 .portrait { width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 5px }
-.panel { background: var(--surface); border-radius: 6px; padding: 12px }
+.panel { background: var(--canvas); color: var(--ink); border-radius: 6px; padding: 12px }
+.identity .details { border-radius: 8px; padding: 8px }
 .notice { width: var(--card-width); display: grid; place-items: center; text-align: center }
 .panel header { display: flex; align-items: center; justify-content: space-between; gap: 12px }
 .panel h1, .panel header span { font-weight: 500 }
@@ -41,20 +39,23 @@
 .panel :is(p + p, * + h2) { margin-top: 11px }
 .panel a:not(.action) {
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: currentColor;
   text-underline-offset: 4px;
 }
-.details, .notice { min-height: 351px }
+.identity .details, .notice { min-height: 197px }
+.expanded .identity .details { min-height: 351px }
+.details h2 { color: inherit }
 .details { display: flex; flex-direction: column; justify-content: space-between; gap: 18px }
 .social { display: grid; justify-items: start; gap: 4px }
 .portfolio .action, .dock > a, .dock button[aria-expanded=true], .chips .separator a {
   background: var(--ink);
-  color: var(--canvas);
+  color: var(--on-solid);
 }
-.portfolio .action { min-height: 34px; width: 100% }
+.portfolio .action { min-height: 32px; width: 100%; background: var(--menu-contact); border-radius: 8px }
+.portfolio .identity button.action { border-radius: 5px }
 .portfolio .close, .portfolio .resume, .shortcuts div:nth-child(4) kbd {
   background: var(--secondary);
-  color: var(--canvas);
+  color: var(--on-solid);
 }
 .portfolio .close { width: 16px; height: 16px; border-radius: 2px; position: relative }
 .close::after { content: ""; position: absolute; inset: -10px }
@@ -84,12 +85,19 @@
   background: var(--canvas);
 }
 .story p + p { margin-top: 16px }
-.chips > :is(a,button), .dock > button, .choices > * { background: var(--menu) }
-.chips > :is(a,button), .chips .separator a, .resume, .shortcuts :is(a,button,kbd,span) {
+.chips > :is(a,button), .dock > button, .choices > * {
+  background: var(--menu-accent);
+  color: var(--on-solid);
+}
+.chips .contact-tab, .dock > .contact-tab {
+  background: var(--menu-contact);
+  color: var(--on-solid);
+}
+.resume, .shortcuts :is(a,button,kbd,span) {
   padding: 0 8px;
   height: 24px;
 }
-.chips > :is(a,button:enabled) { padding-inline: 12px }
+.chips > :is(a,button) { padding: 6px 12px }
 .separator { gap: 4px }
 .separator::before { content: ""; width: 1px; height: 10px; background: var(--line) }
 .shortcuts, .resume { position: fixed; bottom: var(--bottom) }
@@ -106,14 +114,21 @@
   border-radius: 4px;
   padding: 0;
 }
-.shortcuts div:has(> [aria-current="page"]) kbd, .choices > [aria-current="page"] { background: var(--active); color: var(--ink) }
+.shortcuts div:has(> [aria-current="page"]) kbd { background: var(--active); color: var(--ink) }
 .shortcuts div:not(.arrows) :is(a,button)::before { content: ""; position: absolute; inset: 0 }
 .shortcuts div:not(.arrows) :is(a,button), .shortcuts .arrows span { background: transparent }
 .arrows svg { width: 10px; height: 10px; stroke-width: 3 }
 .portfolio.work { padding: 0 }
 .portfolio .stage, .chips, .gallery { column-gap: 4px }
-.gallery .details { width: var(--card-width) }
-.gallery .services { display: flex; flex-wrap: wrap; column-gap: 12px }
+.gallery .details { width: var(--card-width); min-height: 319px; border-radius: 8px; padding: 8px }
+.portfolio .gallery .action { border-radius: 5px }
+.case-content { width: min(600px, 100vw - 48px); display: grid; gap: 4px }
+.case-content .details { min-height: 295px }
+.case-media { overflow: hidden; border-radius: 6px }
+.case-copy { padding: 12px }
+.details .services { display: flex; flex-wrap: wrap; gap: 4px }
+.details .services span { padding: 4px 8px; background: var(--menu); border-radius: 4px }
+.gallery h2, .case-content h2 { text-transform: uppercase; font-size: 10px }
 .gallery header { min-height: 34px }
 .gallery header h1 { max-width: 190px }
 .gallery header span { font-variant-numeric: tabular-nums }
@@ -142,22 +157,20 @@
   background: var(--media);
   width: 100%;
   height: 100%;
-  border-radius: 6px;
+  border-radius: 8px;
 }
 @media (hover: hover) and (pointer: fine) {
-  .shortcuts div:not(.arrows) :is(a, button:enabled):hover { color: black }
+  .shortcuts div:not(.arrows) :is(a, button:enabled):hover { color: var(--on-solid) }
   .shortcuts div:has(> :where(a, button:enabled):hover:where(:not([aria-current]))) kbd {
     background: var(--hover);
     color: var(--ink);
   }
   .shortcuts div:nth-child(4):hover kbd { background: var(--ink); color: var(--canvas) }
-  .portfolio :is(.action, .close, .separator a, .dock > a):is(:enabled,a):hover { background: var(--secondary) }
-  .portfolio :is(.chips > a, .chips > button:enabled, .arrows a, .arrows button:enabled, .choices a:not([aria-current]), .choices button:enabled:not([aria-current]), .dock button[aria-expanded=false]):hover { background: var(--hover) }
   .panel a:not(.action):hover { text-decoration-color: currentColor }
 }
 @media (prefers-reduced-motion: no-preference) {
   .shortcuts kbd { transition: background-color 140ms ease-out, color 140ms ease-out }
-  .shortcuts :is(a, button) { transition: transform 140ms ease-out, color 140ms ease-out, background-color 140ms ease-out }
+  .shortcuts :is(a, button) { transition: color 140ms ease-out, background-color 140ms ease-out }
   .choices, .story, .portrait { animation: reveal 180ms ease-out }
   .track, .portfolio.work { scroll-behavior: smooth }
 }
@@ -168,6 +181,10 @@
   .reading .portrait { height: calc(100svh - 395px) }
 }
 @media (width > 1030px) and (height > 520px) {
+  .portfolio.work :is(.stage, .chips, .gallery) { column-gap: 0 }
+  .portfolio .stage:has(> .profile) { gap: 0 }
+  .stage:has(> .profile) > .chips { gap: 0 }
+
   .portfolio.work {
     height: 100svh;
     overflow: auto;
@@ -189,7 +206,7 @@
   .portfolio .mobile, .expanded header .close { display: flex }
   .portfolio { padding: 82px 0 }
   .profile, .identity, .gallery { flex-direction: column }
-  .profile::after, .gallery .details::after {
+  .profile::after {
     content: "";
     width: 10px;
     height: 1px;
@@ -199,32 +216,26 @@
   .story { width: var(--card-width); height: auto; padding: 12px }
   .dock {
     position: fixed;
-    bottom: max(24px, env(safe-area-inset-bottom));
+    z-index: 2;
+    bottom: max(20px, env(safe-area-inset-bottom));
     left: 50%;
     transform: translateX(-50%);
     gap: 2px;
-    background: var(--canvas);
-    border-radius: 5px;
-    padding: 2px;
-    margin-bottom: -2px;
+    white-space: nowrap;
   }
-  .dock > button, .gallery .arrows button { width: 38px; height: 34px }
-  .dock > a { width: 92px }
-  .choices {
-    position: absolute;
-    width: 100%;
-    bottom: 100%;
-    left: 0;
-    display: grid;
-    gap: 2px;
-    background: var(--canvas);
-    transform-origin: bottom left;
+  .dock > :is(a, button) {
+    background: var(--menu-accent);
+    color: var(--on-solid);
+    height: 32px;
+    padding-inline: 8px;
+    border-radius: 8px;
   }
-  .choices > * { height: 36px }
+  .portfolio.case-page { padding: 24px 0 80px }
+  .work .track button { background: var(--menu-contact) }
   .portfolio.work { padding: clamp(32px, 100svh - 722px, 96px) 0 96px }
-  .gallery { gap: 2px; --tile: var(--card-width) }
+  .gallery { display: grid; justify-items: center; gap: 4px; --tile: min(269px, 100vw - 80px) }
   .track {
-    --gap: 2px;
+    --gap: 4px;
     flex-direction: row;
     width: 100vw;
     height: auto;
@@ -232,10 +243,81 @@
     scroll-snap-type: x mandatory;
   }
   .track .slide { width: var(--tile); height: auto; aspect-ratio: 267/228 }
-  .gallery .details { position: relative }
-  .gallery .details::after { position: absolute; top: calc(100% + 4px); align-self: center }
-  .gallery .arrows { margin-top: 7px; gap: 4px }
+  .work .gallery .details { grid-area: 2 / 1; width: var(--tile) }
+  .gallery .arrows {
+    grid-area: 2 / 1;
+    align-self: center;
+    justify-content: space-between;
+    width: calc(var(--tile) + 72px);
+    pointer-events: none;
+  }
+  .gallery .arrows button {
+    pointer-events: auto;
+    width: 32px;
+    height: 32px;
+    background: var(--menu-contact);
+    color: var(--on-solid);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio :is(button, a) { transition: none }
+}
+
+/* Interactive colors resolve by control role, then by state. */
+.portfolio :is(.chips, .dock) > :is(a, button) {
+  border-radius: 8px;
+  --control-bg: var(--canvas);
+  --control-hover: var(--menu);
+  --control-pressed: var(--neutral-pressed);
+  --control-text: var(--menu-contact);
+}
+.portfolio :is(.action, .close, .contact-tab, .gallery .arrows button) {
+  --control-bg: var(--menu-contact);
+  --control-hover: var(--menu-contact-hover);
+  --control-pressed: var(--menu-contact-pressed);
+  --control-text: var(--on-solid);
+}
+.portfolio .shortcuts .arrows :is(a, button) {
+  --control-bg: var(--menu);
+  --control-hover: var(--hover);
+  --control-pressed: var(--neutral-pressed);
+  --control-text: var(--ink);
+}
+.portfolio .track button {
+  --control-bg: var(--media);
+  --control-hover: var(--media-hover);
+  --control-pressed: var(--media-pressed);
+}
+@media (max-width: 1030px), (max-height: 520px) {
+  .portfolio .track button { --control-bg: var(--menu-contact) }
+}
+.portfolio :is(.chips, .dock) > :is(a, button),
+.portfolio :is(.action, .close, .gallery .arrows button, .shortcuts .arrows a, .shortcuts .arrows button, .track button) {
+  background-color: var(--control-bg);
+  color: var(--control-text, inherit);
+}
+.portfolio :is(.dock, .chips) > [aria-current="page"] {
+  --control-bg: var(--active);
+  --control-hover: var(--neutral-pressed);
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio :is(a, button:enabled):hover {
+    background-color: var(--control-hover, var(--control-bg, transparent));
+  }
+}
+.portfolio :is(a, button:enabled):active {
+  background-color: var(--control-pressed, var(--control-bg, transparent));
+}
+.portfolio .shortcuts div:has(> :is(a, button:enabled):active) kbd {
+  background: var(--neutral-pressed);
+  color: var(--ink);
+}
+.portfolio button:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+}
+.portfolio :is(a, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--canvas);
 }

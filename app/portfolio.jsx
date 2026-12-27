@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Ellipsis, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import portrait from "./portrait.jpeg";
 import sonyVaio from "./about/sony-vaio.webp";
 import Gallery from "./work/gallery";
@@ -70,7 +70,7 @@ function Close({ onClick, label }) {
   return <button className="close" aria-label={label} onClick={onClick}><X size={10} strokeWidth={3} /></button>;
 }
 
-function Profile({ expanded, setView, menu }) {
+function Profile({ expanded, setView }) {
   const collapse = () => setView("about");
   return (
     <div className={expanded ? "profile expanded" : "profile"}>
@@ -78,13 +78,13 @@ function Profile({ expanded, setView, menu }) {
         <section className="panel details">
           <header>
             <h1>Siddharth Borman</h1>
-            <Close label={expanded ? "Collapse biography" : "Close About"} onClick={expanded ? collapse : () => setView("closed")} />
+            {expanded && <Close label="Collapse biography" onClick={collapse} />}
           </header>
           <div>
             <p>Design generalist and developer working across product, brand and web.</p>
             <p>creating rectangles <a href="https://www.instagram.com/studiocanine/">@studiocanine</a></p>
           </div>
-          <div>
+          {expanded && <div>
             <h2>Contact</h2>
             <a href={mail}>{email}</a>
             <h2>Follow</h2>
@@ -93,9 +93,9 @@ function Profile({ expanded, setView, menu }) {
               <a href="https://www.linkedin.com/">LinkedIn</a>
               <a href="https://x.com/">Twitter</a>
             </div>
-          </div>
-          {(expanded || menu) && <a className={menu ? "action" : "action desktop"} href={mail}>Contact</a>}
-          {!menu && <button className={expanded ? "action mobile" : "action"} aria-expanded={expanded} onClick={() => setView(expanded ? "about" : "expanded")}>About me?</button>}
+          </div>}
+          {expanded && <a className="action desktop" href={mail}>Contact</a>}
+          <button className={expanded ? "action mobile" : "action"} aria-expanded={expanded} onClick={() => setView(expanded ? "about" : "expanded")}>{expanded ? "− less" : "+ more"}</button>
         </section>
         {expanded && <Image className="portrait" src={portrait} alt="Siddharth taking a mirror selfie" sizes="(min-width: 269px) 269px, 94vw" loading="eager" />}
       </div>
@@ -107,16 +107,15 @@ function Profile({ expanded, setView, menu }) {
   );
 }
 
-export default function Portfolio({ work = false, experiments = false }) {
+export default function Portfolio({ work = false, experiments = false, children }) {
   const previous = experiments ? "/work" : "/about";
-  const next = work || experiments ? "/about" : "/work";
+  const next = work || children || experiments ? "/about" : "/work";
+  const isWork = work || Boolean(children);
   const [view, setView] = useState("about");
-  const [menu, setMenu] = useState(false);
   const router = useRouter();
   const expanded = view === "expanded";
   function show(next) {
     setView(next);
-    setMenu(false);
     window.scrollTo(0, 0);
   }
 
@@ -125,34 +124,38 @@ export default function Portfolio({ work = false, experiments = false }) {
       if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
       const key = event.key;
       if (key === "Escape") {
-        if (menu) setMenu(false);
-        else if (expanded) show("about");
+        if (expanded) show("about");
       }
       if (key === "1" || (key === "ArrowLeft" && !experiments)) {
-        if (work || experiments) router.push("/about");
+        if (isWork || experiments) router.push("/about");
         else show("about");
       }
       if (key === "2" || (key === "ArrowLeft" && experiments)) router.push("/work");
       if (key === "ArrowRight") router.push(next);
+      if (key === "3") router.push("/experiments");
       if (key === "4") window.location.href = mail;
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [router, work, experiments, next, expanded, menu]);
+  }, [router, isWork, experiments, next, expanded]);
 
-  const about = work || experiments ? <Link href="/about">About</Link> : <button aria-current="page" onClick={() => show("about")}>About</button>;
-  const experimentsTab = <button disabled title="Under construction">Experiments</button>;
-  const workLink = <Link aria-current={work ? "page" : undefined} href="/work" onClick={() => setMenu(false)}>Work</Link>;
+  const about = isWork || experiments ? <Link href="/about">About</Link> : <button aria-current="page" onClick={() => show("about")}>About</button>;
+  const experimentsTab = <Link aria-current={experiments ? "page" : undefined} href="/experiments">Experiments</Link>;
+  const workLink = <Link aria-current={isWork ? "page" : undefined} href="/work">Work</Link>;
   return (
-    <main className={'portfolio' + (work ? ' work' : expanded ? ' reading' : '')}>
-      <div className="stage" onClick={() => setMenu(false)}>
-        {experiments && <h1 className="panel notice">Under construction</h1>}
-        {(work || view === "closed") && <div className={work ? "desktop chips" : "chips"}>{about}</div>}
-        {work ? <Gallery /> : !experiments && view !== "closed" && <Profile expanded={expanded} setView={show} menu={menu} />}
-        {!experiments && !expanded && <nav className="desktop chips" aria-label="Sections">
-          {!work && workLink}
-          {experimentsTab}
-          <span className="separator"><a href={mail}>Contact</a></span>
+    <main className={'portfolio' + (work ? ' work' : children ? ' case-page' : expanded ? ' reading' : '')}>
+      <div className="stage">
+        {(isWork || experiments) && <nav className="desktop chips" aria-label="Previous sections">
+          {about}
+          {experiments && workLink}
+        </nav>}
+        {children || (experiments ? (
+          <h1 className="panel notice">Experiments under construction</h1>
+        ) : work ? <Gallery /> : <Profile expanded={expanded} setView={show} />)}
+        {!expanded && <nav className="desktop chips" aria-label="Sections">
+          {!isWork && !experiments && workLink}
+          {!experiments && experimentsTab}
+          <a className="contact-tab" href={mail}>Contact</a>
         </nav>}
       </div>
       <nav className="desktop shortcuts" aria-label="Keyboard shortcuts">
@@ -160,18 +163,17 @@ export default function Portfolio({ work = false, experiments = false }) {
           <div key={i}><kbd aria-hidden="true">{i + 1}</kbd>{item}</div>
         )}
         <div className="arrows">
-          <button aria-label={experiments ? "Work" : "About"} onClick={() => work || experiments ? router.push(previous) : show("about")}><ArrowLeft /></button>
-          <Link href={next} aria-label={work || experiments ? "About" : "Work"}><ArrowRight /></Link>
+          <button aria-label={experiments ? "Work" : "About"} onClick={() => isWork || experiments ? router.push(previous) : show("about")}><ArrowLeft /></button>
+          <Link href={next} aria-label={isWork || experiments ? "About" : "Work"}><ArrowRight /></Link>
           <span>Navigate</span>
         </div>
       </nav>
       <button className="desktop resume" disabled title="Resume unavailable">Download Resume</button>
       <nav className="mobile dock" aria-label="Navigation">
-        {menu && <div className="choices">{workLink}{about}{experimentsTab}</div>}
-        <button aria-label={menu ? "Close menu" : "Open menu"} aria-expanded={menu} onClick={() => setMenu(!menu)}>
-          {menu ? <X size={14} /> : <Ellipsis size={14} strokeWidth={3} />}
-        </button>
-        <a href={mail}>Contact</a>
+        {about}
+        {workLink}
+        {experimentsTab}
+        <a className="contact-tab" href={mail}>Contact</a>
       </nav>
     </main>
   );
